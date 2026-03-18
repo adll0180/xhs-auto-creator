@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小红书 Cookie 提取工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #ff2442;
+            font-size: 24px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        .step {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #ff2442;
+        }
+        .step-number {
+            display: inline-block;
+            width: 28px;
+            height: 28px;
+            background: #ff2442;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        .step-title {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .step-content {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-left: 38px;
+        }
+        .bookmarklet {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a5a 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-size: 14px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .bookmarklet:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 36, 66, 0.3);
+        }
+        .bookmarklet-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #856404;
+        }
+        .warning strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .success-icon {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        code {
+            background: #f1f1f1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+        }
+        .manual-method {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .manual-method h2 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        .btn {
+            background: #ff2442;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #e0203d;
+        }
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        #result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        #result.success {
+            display: block;
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        #result.error {
+            display: block;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-icon">🔖</div>
+        <h1>小红书 Cookie 提取工具</h1>
+        <p class="subtitle">一键自动提取登录状态，无需手动复制粘贴</p>
+
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">1</span>
+                拖拽书签到收藏栏
+            </div>
+            <div class="step-content">
+                将下面的按钮拖拽到浏览器的书签栏（或右键添加到收藏夹）
+                <div class="bookmarklet-container">
+                    <a href="javascript:(function(){var cookie=document.cookie;if(!cookie){alert('当前页面没有Cookie，请确保已登录小红书');return;}fetch('http://localhost:8000/api/receive_cookie',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cookie:cookie})}).then(r=>r.json()).then(data=>{if(data.success){alert('✅ '+data.message);}else{alert('❌ 发送失败: '+data.message);}}).catch(e=>{alert('❌ 连接失败，请确保小红书笔记自动生成器正在运行\n错误: '+e.message);});})();" class="bookmarklet">📥 提取小红书Cookie</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">2</span>
+                登录小红书
+            </div>
+            <div class="step-content">
+                在浏览器中访问 <code>xiaohongshu.com</code> 并确保已登录账号
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-title">
+                <span class="step-number">3</span>
+                点击书签按钮
+            </div>
+            <div class="step-content">
+                在小红书页面点击刚才添加的书签，Cookie 会自动发送到应用
+            </div>
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ 注意事项</strong>
+            <ul style="margin-left: 20px; margin-top: 8px;">
+                <li>请确保小红书笔记自动生成器应用正在运行</li>
+                <li>此工具仅在本地工作，Cookie 不会发送到任何外部服务器</li>
+                <li>如果弹出 CORS 错误，请使用下方的手动输入方式</li>
+            </ul>
+        </div>
+
+        <div class="manual-method">
+            <h2>📝 手动输入方式（备用）</h2>
+            <p style="color: #666; font-size: 14px; margin-bottom: 15px;">
+                如果书签方式无法使用，可以手动复制 Cookie：
+            </p>
+            <ol style="color: #666; font-size: 14px; margin-bottom: 15px; margin-left: 20px;">
+                <li>在小红书页面按 F12 打开开发者工具</li>
+                <li>切换到 Console/控制台 标签</li>
+                <li>输入 <code>document.cookie</code> 并回车</li>
+                <li>复制输出的内容，粘贴到下方</li>
+            </ol>
+            <textarea id="manualCookie" placeholder="在此粘贴 Cookie..."></textarea>
+            <button class="btn" onclick="sendManualCookie()">发送 Cookie</button>
+            <div id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        async function sendManualCookie() {
+            const cookie = document.getElementById('manualCookie').value.trim();
+            const resultDiv = document.getElementById('result');
+            const btn = document.querySelector('.manual-method .btn');
+
+            if (!cookie) {
+                resultDiv.className = 'error';
+                resultDiv.textContent = '请先输入 Cookie';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '发送中...';
+
+            try {
+                const response = await fetch('http://localhost:8000/api/receive_cookie', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ cookie: cookie })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    resultDiv.className = 'success';
+                    resultDiv.textContent = '✅ ' + data.message;
+                    document.getElementById('manualCookie').value = '';
+                } else {
+                    resultDiv.className = 'error';
+                    resultDiv.textContent = '❌ ' + data.message;
+                }
+            } catch (error) {
+                resultDiv.className = 'error';
+                resultDiv.textContent = '❌ 连接失败: ' + error.message + '\n请确保应用正在运行（端口 8000）';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '发送 Cookie';
+            }
+        }
+
+        // 检查服务是否运行
+        fetch('http://localhost:8000/health')
+            .then(r => r.json())
+            .then(data => {
+                console.log('服务状态:', data);
+            })
+            .catch(e => {
+                console.log('服务未运行');
+            });
+    </script>
+</body>
+</html>

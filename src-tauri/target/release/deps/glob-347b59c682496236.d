@@ -1,0 +1,7 @@
+/Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/release/deps/glob-347b59c682496236.d: /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glob-0.3.3/src/lib.rs
+
+/Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/release/deps/libglob-347b59c682496236.rlib: /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glob-0.3.3/src/lib.rs
+
+/Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/release/deps/libglob-347b59c682496236.rmeta: /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glob-0.3.3/src/lib.rs
+
+/Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/glob-0.3.3/src/lib.rs:

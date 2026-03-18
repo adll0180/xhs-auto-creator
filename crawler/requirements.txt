@@ -1,0 +1,21 @@
+# 爬虫依赖
+# 注意：Python 3.14 支持可能有限，如遇问题请使用 Python 3.11-3.12
+
+# 浏览器自动化
+playwright>=1.49.0
+
+# Web框架
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+
+# 数据验证
+pydantic>=2.10.0
+
+# HTTP客户端
+httpx>=0.28.0
+
+# 文件上传支持
+python-multipart>=0.0.20
+
+# 其他依赖
+aiofiles>=24.0.0

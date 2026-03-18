@@ -1,0 +1,5 @@
+/Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/debug/build/proc-macro2-7e4bd7cdf5624546/build_script_build-7e4bd7cdf5624546.d: /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro2-1.0.106/build.rs
+
+/Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/debug/build/proc-macro2-7e4bd7cdf5624546/build_script_build-7e4bd7cdf5624546: /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro2-1.0.106/build.rs
+
+/Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro2-1.0.106/build.rs:

@@ -1,0 +1,15 @@
+/Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/debug/deps/markup5ever-6f5cd2a7b793a3a4.d: /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/lib.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/data/mod.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/interface/mod.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/interface/tree_builder.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/serialize.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/util/buffer_queue.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/util/smallcharset.rs /Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/debug/build/markup5ever-5af85cd02542a4f4/out/generated.rs /Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/debug/build/markup5ever-5af85cd02542a4f4/out/named_entities.rs
+
+/Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/debug/deps/libmarkup5ever-6f5cd2a7b793a3a4.rmeta: /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/lib.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/data/mod.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/interface/mod.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/interface/tree_builder.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/serialize.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/util/buffer_queue.rs /Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/util/smallcharset.rs /Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/debug/build/markup5ever-5af85cd02542a4f4/out/generated.rs /Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/debug/build/markup5ever-5af85cd02542a4f4/out/named_entities.rs
+
+/Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/lib.rs:
+/Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/data/mod.rs:
+/Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/interface/mod.rs:
+/Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/interface/tree_builder.rs:
+/Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/serialize.rs:
+/Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/util/buffer_queue.rs:
+/Users/ad/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/markup5ever-0.11.0/util/smallcharset.rs:
+/Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/debug/build/markup5ever-5af85cd02542a4f4/out/generated.rs:
+/Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/debug/build/markup5ever-5af85cd02542a4f4/out/named_entities.rs:
+
+# env-dep:OUT_DIR=/Users/ad/Desktop/claude/xhs-auto-creator/src-tauri/target/debug/build/markup5ever-5af85cd02542a4f4/out
